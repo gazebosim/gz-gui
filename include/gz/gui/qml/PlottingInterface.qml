@@ -140,7 +140,9 @@ Rectangle
       // change the main charts properties to fit in the horizontal layout
       charts[mainChartID].width = 200;
       charts[mainChartID].height = Qt.binding( function() {return rowCharts.height * 0.9} );
-      charts[mainChartID].y = (rowCharts.height - charts[mainChartID].height)/2;
+      // mainChartID changes below, so the binding keeps the chart itself
+      var mainChart = charts[mainChartID];
+      mainChart.y = Qt.binding( function() {return (rowCharts.height - mainChart.height)/2} );
       charts[mainChartID].multiChartsMode = true;
       charts[mainChartID].fillPlotInOrOut();
 
