@@ -425,6 +425,7 @@ Rectangle
       */
       function exportCSV(path)
       {
+      var exported = false;
       for (var i = 0; i < chartImages.length; i++)
       {
         if (!chartImages[i].isSelected())
@@ -456,8 +457,11 @@ Rectangle
           chartSerieses[key] = seriesArray;
         });
 
-        return _PlottingIface.exportCSV(path, chart_id, chartSerieses);
+        if (!_PlottingIface.exportCSV(path, chart_id, chartSerieses))
+          return false;
+        exported = true;
       }
+      return exported;
       }
 
       /**
