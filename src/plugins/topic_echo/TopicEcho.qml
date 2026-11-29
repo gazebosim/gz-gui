@@ -101,6 +101,12 @@ Rectangle {
         focus: true
         currentIndex: -1
 
+        // Don't create delegates past the end of the view. Qt creates those
+        // asynchronously; if Stop() clears the list while one is being
+        // created, the view keeps waiting for it and warns
+        // "DelegateModel::cancel: index out range" when it's destroyed.
+        cacheBuffer: 0
+
         delegate: ItemDelegate {
           required property var model
           width: listView.width

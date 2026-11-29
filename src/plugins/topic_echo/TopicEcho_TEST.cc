@@ -265,3 +265,78 @@ TEST(TopicEchoTest, GZ_UTILS_TEST_DISABLED_ON_WIN32(Echo))
   // Cleanup
   plugins.clear();
 }
+
+/////////////////////////////////////////////////
+static int g_cancelWarnings{0};
+static QtMessageHandler g_prevHandler{nullptr};
+static void countCancelWarnings(QtMsgType _type,
+    const QMessageLogContext &_context, const QString &_msg)
+{
+  if (_msg.contains("DelegateModel::cancel"))
+    ++g_cancelWarnings;
+  if (g_prevHandler)
+    g_prevHandler(_type, _context, _msg);
+}
+
+/////////////////////////////////////////////////
+// Stopping while the list view was creating a delegate made Qt warn
+// "DelegateModel::cancel: index out range" when the view was destroyed.
+TEST(TopicEchoTest, GZ_UTILS_TEST_DISABLED_ON_WIN32(StopWhileCreatingDelegate))
+{
+  common::Console::SetVerbosity(4);
+
+  Application app(g_argc, g_argv);
+  app.AddPluginPath(
+    common::joinPaths(std::string(PROJECT_BINARY_PATH), "lib"));
+  EXPECT_TRUE(app.LoadPlugin("TopicEcho"));
+
+  auto win = app.findChild<MainWindow *>();
+  ASSERT_NE(win, nullptr);
+  win->QuickWindow()->resize(600, 900);
+  win->QuickWindow()->show();
+
+  auto plugins = win->findChildren<plugins::TopicEcho *>();
+  ASSERT_EQ(plugins.size(), 1);
+  auto plugin = plugins[0];
+  auto listView = plugin->PluginItem()->findChild<QQuickItem *>("listView");
+  ASSERT_NE(listView, nullptr);
+
+  auto processEvents = []()
+  {
+    for (int i = 0; i < 100; ++i)
+    {
+      std::this_thread::sleep_for(std::chrono::milliseconds(5));
+      QCoreApplication::processEvents();
+    }
+  };
+
+  // Messages so tall that only a few fit in the view
+  QString msg;
+  for (int i = 0; i < 15; ++i)
+    msg += QString("field_%1: %1\n").arg(i);
+  auto addMsg = [&]()
+  {
+    QMetaObject::invokeMethod(plugin, "OnAddMsg", Qt::DirectConnection,
+        Q_ARG(QString, msg));
+  };
+  for (int i = 0; i < 12; ++i)
+    addMsg();
+  processEvents();
+
+  g_cancelWarnings = 0;
+  g_prevHandler = qInstallMessageHandler(countCancelWarnings);
+
+  // Lay out a new message and stop before any event is processed
+  addMsg();
+  QMetaObject::invokeMethod(listView, "forceLayout");
+  plugin->OnEcho(false);
+
+  // Destroy the list view
+  auto name = plugin->CardItem()->objectName().toStdString();
+  plugins.clear();
+  EXPECT_TRUE(app.RemovePlugin(name));
+  processEvents();
+
+  qInstallMessageHandler(g_prevHandler);
+  EXPECT_EQ(0, g_cancelWarnings);
+}
