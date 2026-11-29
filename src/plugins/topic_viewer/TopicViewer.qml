@@ -62,10 +62,12 @@ TreeView {
         model: tree.model
     }
 
+    // One column as wide as the view, hidden while the view has no width
+    columnWidthProvider: function(column) { return tree.width; }
+
     // =========== Delegate ============
     delegate: TreeViewDelegate {
       id: treeDelegate
-      implicitWidth: tree.width
       leftMargin: 0
       rightMargin: 0
       indentation: 20
