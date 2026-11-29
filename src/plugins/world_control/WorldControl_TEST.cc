@@ -112,6 +112,23 @@ TEST(WorldControlTest, GZ_UTILS_TEST_ENABLED_ONLY_ON_LINUX(WorldControl))
   auto plugin = plugins[0];
   EXPECT_EQ(plugin->Title(), "World Control!");
 
+  // Without step buttons, reset comes right after play
+  auto playButton =
+      plugin->PluginItem()->findChild<QQuickItem *>("playButton");
+  ASSERT_NE(nullptr, playButton);
+  auto resetButton =
+      plugin->PluginItem()->findChild<QQuickItem *>("resetButton");
+  ASSERT_NE(nullptr, resetButton);
+  auto spacing = plugin->PluginItem()->property("spacing").toDouble();
+  // Let the layout settle
+  for (int i = 0; i < 10; ++i)
+  {
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    QCoreApplication::processEvents();
+  }
+  EXPECT_DOUBLE_EQ(playButton->x() + playButton->width() + spacing,
+      resetButton->x());
+
   // World control service
   bool playCalled = false;
   bool pauseCalled = false;
