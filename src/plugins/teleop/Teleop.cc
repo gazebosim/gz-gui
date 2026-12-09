@@ -21,6 +21,10 @@
 
 #include <gz/msgs/twist.pb.h>
 
+#include <QEvent>
+#include <QKeyEvent>
+#include <QQuickWindow>
+
 #include "Teleop.hh"
 
 #include <gz/plugin/Register.hh>

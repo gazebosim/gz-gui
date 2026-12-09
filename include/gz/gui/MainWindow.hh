@@ -23,8 +23,14 @@
 
 #include <gz/common/Console.hh>
 
-#include "gz/gui/qt.h"
+#include <QByteArray>
+#include <QObject>
+#include <QString>
+#include <QStringList>
+
 #include "gz/gui/Export.hh"
+
+class QQuickWindow;
 
 namespace gz::gui
 {

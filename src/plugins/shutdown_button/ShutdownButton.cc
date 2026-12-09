@@ -15,6 +15,8 @@
  *
 */
 
+#include <QQuickWindow>
+
 #include "ShutdownButton.hh"
 
 #include <gz/plugin/Register.hh>

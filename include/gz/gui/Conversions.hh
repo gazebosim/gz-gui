@@ -24,8 +24,15 @@
 #include <gz/math/Vector2.hh>
 #include <gz/math/Vector3.hh>
 
-#include "gz/gui/qt.h"
+#include <QColor>
+#include <QPointF>
+#include <QVector3D>
+
 #include "gz/gui/Export.hh"
+
+class QKeyEvent;
+class QMouseEvent;
+class QWheelEvent;
 
 namespace gz::common
 {

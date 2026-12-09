@@ -15,6 +15,9 @@
  *
 */
 
+#include <QTime>
+#include <QTimer>
+
 #include "Publisher.hh"
 
 #include <google/protobuf/text_format.h>

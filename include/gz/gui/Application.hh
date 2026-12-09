@@ -22,7 +22,9 @@
 #include <utility>
 #include <vector>
 
-#include "gz/gui/qt.h"
+#include <QApplication>
+#include <QString>
+
 #include "gz/gui/Export.hh"
 
 #include <gz/utils/ImplPtr.hh>
@@ -31,6 +33,8 @@ namespace tinyxml2
 {
   class XMLElement;
 }
+
+class QQmlApplicationEngine;
 
 namespace gz::gui
 {

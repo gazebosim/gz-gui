@@ -16,8 +16,11 @@
 */
 
 #include <QModelIndex>
+#include <QQmlApplicationEngine>
+#include <QQmlContext>
 #include <QStandardItem>
 #include <QString>
+#include <QTimer>
 
 #include <deque>
 #include <gz/utils/ImplPtr.hh>

@@ -24,6 +24,7 @@
 #include <vector>
 
 #include <QQmlProperty>
+#include <QQuickItem>
 
 #include <gz/msgs/geometry.pb.h>
 #include <gz/msgs/light.pb.h>

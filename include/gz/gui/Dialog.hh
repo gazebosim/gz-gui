@@ -20,10 +20,14 @@
 
 #include <string>
 
-#include "gz/gui/qt.h"
+#include <QObject>
+
 #include "gz/gui/Export.hh"
 
 #include <gz/utils/ImplPtr.hh>
+
+class QQuickItem;
+class QQuickWindow;
 
 namespace gz::gui
 {

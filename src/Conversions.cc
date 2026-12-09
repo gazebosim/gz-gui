@@ -19,6 +19,11 @@
 #include <gz/common/MouseEvent.hh>
 #include <gz/math/Color.hh>
 
+#include <QEvent>
+#include <QKeyEvent>
+#include <QMouseEvent>
+#include <QWheelEvent>
+
 #include "gz/gui/Conversions.hh"
 
 namespace gz::gui

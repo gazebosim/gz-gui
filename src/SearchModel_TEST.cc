@@ -19,6 +19,9 @@
 
 #include <gz/common/Console.hh>
 
+#include <QStandardItem>
+#include <QStandardItemModel>
+
 #include "test_config.hh"  // NOLINT(build/include)
 
 #include "gz/gui/Enums.hh"
