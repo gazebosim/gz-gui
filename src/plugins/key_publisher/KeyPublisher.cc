@@ -23,6 +23,11 @@
 #include <gz/gui/Application.hh>
 #include <gz/gui/MainWindow.hh>
 #include <gz/plugin/Register.hh>
+#include <gz/transport/Node.hh>
+
+#include <QEvent>
+#include <QKeyEvent>
+#include <QQuickWindow>
 
 #include "KeyPublisher.hh"
 

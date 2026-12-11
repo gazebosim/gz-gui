@@ -22,10 +22,15 @@
 
 #include <gz/msgs/twist.pb.h>
 
+#include <QEvent>
+#include <QKeyEvent>
+#include <QQuickWindow>
+
 #include "Teleop.hh"
 
 #include <gz/common/Console.hh>
 #include <gz/plugin/Register.hh>
+#include <gz/transport/Node.hh>
 
 #include <gz/gui/Application.hh>
 #include <gz/gui/MainWindow.hh>

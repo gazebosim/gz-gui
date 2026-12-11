@@ -19,7 +19,12 @@
 #include <chrono>
 #include <thread>
 
+#include <QFile>
+#include <QQmlContext>
 #include <QQmlProperty>
+#include <QQuickItem>
+#include <QQuickWindow>
+#include <QTimer>
 
 #include <gz/common/Console.hh>
 #include <gz/msgs/boolean.pb.h>

@@ -8,6 +8,16 @@ release will remove the deprecated code.
 
 ## Gazebo Gui 10.X to 11.X
 
+* The public headers (`Plugin.hh`, `Application.hh`, `MainWindow.hh`,
+`Dialog.hh`, `Conversions.hh`, `DragDropModel.hh`, `SearchModel.hh` and
+`Enums.hh`) no longer include `gz/gui/qt.h`. They now include only the Qt
+headers they need and forward-declare the rest, which makes builds
+noticeably faster. Code that relied on these headers to pull in Qt
+indirectly (for example `QQuickItem`, `QQuickWindow`, `QQmlContext`,
+`QTimer` or `QKeyEvent`) must now include the Qt headers it uses, such as
+`#include <QQuickItem>`. `gz/gui/qt.h` is still installed, so including it
+directly restores the previous behavior.
+
 
 ## Gazebo GUI 9.X to 10.X
 

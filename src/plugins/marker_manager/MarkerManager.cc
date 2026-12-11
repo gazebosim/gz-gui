@@ -21,6 +21,7 @@
 #include <string>
 
 #include <QQmlProperty>
+#include <QQuickItem>
 
 #include <gz/msgs/boolean.pb.h>
 #include <gz/msgs/marker.pb.h>

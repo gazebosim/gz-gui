@@ -14,6 +14,8 @@
  * limitations under the License.
  *
 */
+#include <QUrl>
+
 #include "Screenshot.hh"
 
 #include <gz/utils/ImplPtr.hh>

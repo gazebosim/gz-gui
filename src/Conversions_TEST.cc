@@ -21,6 +21,11 @@
 #include <gz/common/MouseEvent.hh>
 #include <gz/math/Color.hh>
 
+#include <QEvent>
+#include <QKeyEvent>
+#include <QMouseEvent>
+#include <QWheelEvent>
+
 #include "test_config.hh"  // NOLINT(build/include)
 #include "gz/gui/Conversions.hh"
 

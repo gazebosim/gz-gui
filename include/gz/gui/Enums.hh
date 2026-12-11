@@ -18,7 +18,7 @@
 #ifndef GZ_GUI_ENUMS_HH_
 #define GZ_GUI_ENUMS_HH_
 
-#include "gz/gui/qt.h"
+#include <Qt>
 
 namespace gz::gui
 {

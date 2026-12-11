@@ -20,6 +20,11 @@
 #include <gz/common/Console.hh>
 #include <gz/utils/ExtraTestMacros.hh>
 
+#include <QQuickItem>
+#include <QQuickWindow>
+#include <QTimer>
+#include <QWindow>
+
 #include "test_config.hh"  // NOLINT(build/include)
 #include "gz/gui/Application.hh"
 #include "gz/gui/Dialog.hh"

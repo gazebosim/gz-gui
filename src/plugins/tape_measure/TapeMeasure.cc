@@ -32,6 +32,10 @@
 #include <gz/transport/Node.hh>
 #include <gz/transport/Publisher.hh>
 
+#include <QEvent>
+#include <QKeyEvent>
+#include <QQuickWindow>
+
 #include "TapeMeasure.hh"
 
 namespace gz::gui::plugins

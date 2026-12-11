@@ -19,6 +19,8 @@
 
 #include <gz/common/Console.hh>
 
+#include <QMimeData>
+
 #include "test_config.hh"  // NOLINT(build/include)
 
 #include "gz/gui/Enums.hh"
