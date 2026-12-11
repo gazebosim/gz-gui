@@ -56,6 +56,7 @@ gz_build_tests(TYPE UNIT
                   gtest_targets
                 ENVIRONMENT
                   GZ_GUI_INSTALL_PREFIX=${CMAKE_INSTALL_PREFIX}
+                  GZ_IP=127.0.0.1
 )
 
 foreach(test ${gtest_targets})
@@ -80,6 +81,7 @@ if(TARGET UNIT_gz_TEST)
   set(_env_vars)
   list(APPEND _env_vars "GZ_CONFIG_PATH=${CMAKE_BINARY_DIR}/test/conf")
   list(APPEND _env_vars "GZ_GUI_INSTALL_PREFIX=${CMAKE_INSTALL_PREFIX}")
+  list(APPEND _env_vars "GZ_IP=127.0.0.1")
 
   set_tests_properties(UNIT_gz_TEST PROPERTIES
     ENVIRONMENT "${_env_vars}")
