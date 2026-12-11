@@ -94,8 +94,14 @@ function(gz_gui_add_plugin plugin_name)
         ${PROJECT_SOURCE_DIR}
         # Used to make test_config.h visible to the unit tests
         ${PROJECT_BINARY_DIR}
+<<<<<<< HEAD
       ENVIRONMENT 
         GZ_GUI_INSTALL_PREFIX=${CMAKE_INSTALL_PREFIX})
+=======
+      ENVIRONMENT
+        GZ_GUI_INSTALL_PREFIX=${CMAKE_INSTALL_PREFIX}
+        GZ_IP=127.0.0.1)
+>>>>>>> fd0b588 (Set GZ_IP=127.0.0.1 on unit and integration tests (#846))
   endif()
 
   if (MSVC)
