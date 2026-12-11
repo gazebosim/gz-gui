@@ -12,4 +12,5 @@ gz_build_tests(
     Qt5::Test
   ENVIRONMENT 
     GZ_GUI_INSTALL_PREFIX=${CMAKE_INSTALL_PREFIX}
+    GZ_IP=127.0.0.1
 )
