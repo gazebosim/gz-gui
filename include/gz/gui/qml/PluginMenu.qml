@@ -78,6 +78,9 @@ Popup {
             filteredModel.update();
           }
           Keys.onReturnPressed: {
+            // Nothing to add when the filter matches no plugin
+            if (!pluginMenuListView.currentItem)
+              return;
             _MainWindow.OnAddPlugin(
               pluginMenuListView.currentItem.pluginModel.modelData);
             drawer.close();
