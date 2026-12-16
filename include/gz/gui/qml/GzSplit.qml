@@ -124,7 +124,12 @@ Item
 
         // Temporarily create the handle object to get its height. Use `helpers` as the parent
         // to avoid warnings.
-        readonly property double handleHeight: handle.createObject(helpers).implicitHeight
+        readonly property double handleHeight: {
+          var tempHandle = handle.createObject(helpers);
+          var height = tempHandle.implicitHeight;
+          tempHandle.destroy();
+          return height;
+        }
 
         // Establish a binding for contentHeight on the children's minimumHeight and maximumHeight,
         // but not their height as doing so causes a subtle binding loop.
