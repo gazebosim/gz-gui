@@ -23,6 +23,11 @@ import QtQuick.Controls 2.2
 Rectangle {
   id: rulersRect
   color: "transparent"
+  // Reading `border` (the QML debugger or a property dump does) gives an
+  // unset border a 1 px black pen. Qt then stops skipping this Rectangle
+  // and draws it as an opaque black box over the whole card on its next
+  // repaint. A zero-width border keeps it skipped.
+  border.width: 0
 
   /**
    * Thickness of rulers
