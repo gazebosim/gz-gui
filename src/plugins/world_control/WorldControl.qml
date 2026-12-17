@@ -118,6 +118,7 @@ RowLayout {
    * Step button
    */
   Rectangle {
+     visible: showStep
      Layout.preferredWidth: stepButton.width
      Layout.preferredHeight: stepButton.height
      color: "transparent"
@@ -141,7 +142,6 @@ RowLayout {
         id: stepButton
         objectName: "stepButton"
         text: stepIcon
-        visible: showStep
         height: playButton.height * 0.8
         width: playButton.width * 0.8
         anchors.verticalCenter: parent.verticalCenter
