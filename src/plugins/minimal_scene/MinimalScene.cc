@@ -338,9 +338,11 @@ void IgnRenderer::Render(RenderSync *_renderSync)
 
   if (gz::gui::App())
   {
+    // sendEvent doesn't take ownership of the event, so it lives on the stack
+    gui::events::PreRender preRenderEvent;
     gz::gui::App()->sendEvent(
         gz::gui::App()->findChild<gz::gui::MainWindow *>(),
-        new gui::events::PreRender());
+        &preRenderEvent);
   }
 
   // update and render to texture
@@ -370,9 +372,10 @@ void IgnRenderer::Render(RenderSync *_renderSync)
 
   if (gz::gui::App())
   {
+    gui::events::Render renderEvent;
     gz::gui::App()->sendEvent(
         gz::gui::App()->findChild<gz::gui::MainWindow *>(),
-        new gui::events::Render());
+        &renderEvent);
   }
   _renderSync->ReleaseQtThreadFromBlock(lock);
 }
