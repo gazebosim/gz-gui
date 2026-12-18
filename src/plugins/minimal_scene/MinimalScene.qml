@@ -39,6 +39,9 @@ Rectangle {
     onPositionChanged: {
       _MinimalScene.OnHovered(mouseArea.mouseX, mouseArea.mouseY);
     }
+    onExited: {
+      _MinimalScene.OnMouseExited();
+    }
   }
 
   RenderWindow {

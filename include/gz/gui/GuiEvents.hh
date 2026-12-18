@@ -478,6 +478,22 @@ namespace gz::gui::events
         /// \brief Private data pointer
         GZ_UTILS_IMPL_PTR(dataPtr)
       };
+
+      /// \brief Event which is called when the user's mouse leaves the
+      /// 3D scene viewport (e.g. moving onto another GUI panel or out of the
+      /// window).
+      class GZ_GUI_VISIBLE MouseLeaveScene : public QEvent
+      {
+        /// \brief Constructor
+        public: MouseLeaveScene();
+
+        /// \brief Unique type for this event.
+        static const QEvent::Type kType = QEvent::Type(QEvent::MaxUser - 21);
+
+        /// \internal
+        /// \brief Private data pointer
+        GZ_UTILS_IMPL_PTR(dataPtr)
+      };
 }  // namespace gz::gui::events
 
 #endif  // GZ_GUI_GUIEVENTS_HH_

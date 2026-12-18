@@ -71,6 +71,9 @@ class GzRenderer::Implementation
   /// \brief Flag to indicate if hover event is dirty
   public: bool hoverDirty{false};
 
+  /// \brief Flag to indicate if mouse leave event is dirty
+  public: bool mouseLeaveDirty{false};
+
   /// \brief Flag to indicate if drop event is dirty
   public: bool dropDirty{false};
 
@@ -465,6 +468,13 @@ void GzRenderer::BroadcastDrop()
 /////////////////////////////////////////////////
 void GzRenderer::BroadcastHoverPos()
 {
+  if (this->dataPtr->mouseLeaveDirty)
+  {
+    events::MouseLeaveScene mouseLeaveEvent;
+    App()->sendEvent(App()->findChild<MainWindow *>(), &mouseLeaveEvent);
+    this->dataPtr->mouseLeaveDirty = false;
+  }
+
   if (!this->dataPtr->hoverDirty)
     return;
 
@@ -898,6 +908,15 @@ void GzRenderer::NewHoverEvent(const math::Vector2i &_hoverPos)
   std::lock_guard<std::mutex> lock(this->dataPtr->mutex);
   this->dataPtr->mouseHoverPos = _hoverPos;
   this->dataPtr->hoverDirty = true;
+  this->dataPtr->mouseLeaveDirty = false;
+}
+
+/////////////////////////////////////////////////
+void GzRenderer::NewMouseLeaveEvent()
+{
+  std::lock_guard<std::mutex> lock(this->dataPtr->mutex);
+  this->dataPtr->hoverDirty = false;
+  this->dataPtr->mouseLeaveDirty = true;
 }
 
 /////////////////////////////////////////////////
@@ -1697,6 +1716,12 @@ void RenderWindowItem::OnHovered(const gz::math::Vector2i &_hoverPos)
 }
 
 /////////////////////////////////////////////////
+void RenderWindowItem::OnMouseExited()
+{
+  this->dataPtr->renderThread->gzRenderer.NewMouseLeaveEvent();
+}
+
+/////////////////////////////////////////////////
 void RenderWindowItem::OnDropped(const QString &_drop,
     const gz::math::Vector2i &_dropPos)
 {
@@ -1797,6 +1822,14 @@ void MinimalScene::OnHovered(int _mouseX, int _mouseY)
 {
   auto *renderWindow = this->PluginItem()->findChild<RenderWindowItem *>();
   renderWindow->OnHovered({_mouseX, _mouseY});
+}
+
+/////////////////////////////////////////////////
+void MinimalScene::OnMouseExited()
+{
+  auto *renderWindow = this->PluginItem()->findChild<RenderWindowItem *>();
+  if (nullptr != renderWindow)
+    renderWindow->OnMouseExited();
 }
 
 /////////////////////////////////////////////////
