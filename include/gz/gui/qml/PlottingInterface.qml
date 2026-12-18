@@ -137,17 +137,8 @@ Rectangle
     if (multiChartsMode && charts[Id].multiChartsMode)
     {
       // ======= main chart =========
-      // change the main charts properties to fit in the horizontal layout
-      charts[mainChartID].width = 200;
-      charts[mainChartID].height = Qt.binding( function() {return rowCharts.height * 0.9} );
-      // mainChartID changes below, so the binding keeps the chart itself
-      var mainChart = charts[mainChartID];
-      mainChart.y = Qt.binding( function() {return (rowCharts.height - mainChart.height)/2} );
-      charts[mainChartID].multiChartsMode = true;
-      charts[mainChartID].fillPlotInOrOut();
-
-      // swap the main chart with the position of the clicked chart
-      charts[mainChartID].parent = rowChartsLayout;
+      // move the main chart to the horizontal layout
+      reallocateChart(charts[mainChartID]);
 
       // ======= swapped chart =======
       charts[Id].parent = chartsLayout;
