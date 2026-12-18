@@ -167,10 +167,10 @@ ApplicationWindow
     MouseArea {
       anchors.fill: parent;
       property variant clickPos: "1,1"
-      onPressed: {
+      onPressed: (mouse) => {
         clickPos  = Qt.point(mouse.x,mouse.y)
       }
-      onPositionChanged: {
+      onPositionChanged: (mouse) => {
         var delta = Qt.point(mouse.x-clickPos.x, mouse.y-clickPos.y)
         window.x += delta.x;
         window.y += delta.y;

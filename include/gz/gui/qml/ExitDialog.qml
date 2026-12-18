@@ -15,7 +15,7 @@
  *
 */
 import QtQuick 2.9
-import QtQuick.Controls 2.2
+import QtQuick.Controls
 
 /**
  * Confirmation dialog shown when the main window is closed.
@@ -62,7 +62,7 @@ Dialog {
 
   modal: true
   focus: true
-  parent: ApplicationWindow.overlay
+  parent: Overlay.overlay
   width: 500
   x: (parent.width - width) / 2
   y: (parent.height - height) / 2
