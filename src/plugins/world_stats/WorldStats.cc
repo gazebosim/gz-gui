@@ -15,6 +15,8 @@
  *
 */
 
+#include <QQuickItem>
+
 #include "WorldStats.hh"
 
 #include <string>

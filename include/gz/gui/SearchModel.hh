@@ -17,8 +17,11 @@
 #ifndef GZ_GUI_SEARCHMODEL_HH_
 #define GZ_GUI_SEARCHMODEL_HH_
 
+#include <QModelIndex>
+#include <QSortFilterProxyModel>
+#include <QString>
+
 #include "gz/gui/Export.hh"
-#include "gz/gui/qt.h"
 
 namespace gz::gui
 {

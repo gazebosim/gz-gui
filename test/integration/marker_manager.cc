@@ -31,6 +31,8 @@
 #include <gz/transport/Node.hh>
 #include <gz/utils/ExtraTestMacros.hh>
 
+#include <QQuickWindow>
+
 #include "test_config.hh"  // NOLINT(build/include)
 #include "../helpers/TestHelper.hh"
 #include "../helpers/RenderEngineHelper.hh"

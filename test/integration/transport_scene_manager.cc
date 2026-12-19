@@ -16,6 +16,8 @@
 */
 
 #include <gtest/gtest.h>
+#include <QQuickItem>
+#include <QQuickWindow>
 #include <QtTest/QtTest>
 #include <gz/common/Console.hh>
 #include <gz/math/Color.hh>

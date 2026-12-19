@@ -23,6 +23,10 @@
 #include <gz/transport/MessageInfo.hh>
 #include <gz/transport/Publisher.hh>
 
+#include <QQmlApplicationEngine>
+#include <QQmlContext>
+#include <QTimer>
+
 #include "gz/gui/PlottingInterface.hh"
 #include "gz/gui/Application.hh"
 

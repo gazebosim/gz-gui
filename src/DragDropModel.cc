@@ -15,6 +15,8 @@
  *
 */
 
+#include <QMimeData>
+
 #include "gz/gui/Enums.hh"
 #include "gz/gui/DragDropModel.hh"
 

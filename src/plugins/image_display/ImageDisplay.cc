@@ -17,6 +17,9 @@
 
 #include <gz/msgs/image.pb.h>
 
+#include <QQmlApplicationEngine>
+#include <QQuickItem>
+
 #include "ImageDisplay.hh"
 
 #include <iostream>
