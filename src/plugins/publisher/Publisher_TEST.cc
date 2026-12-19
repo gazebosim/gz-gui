@@ -250,4 +250,24 @@ TEST(PublisherTest, GZ_UTILS_TEST_ENABLED_ONLY_ON_LINUX(ParamsFromSDF))
 
   // Frequency
   EXPECT_DOUBLE_EQ(plugin->Frequency(), 0.1);
+
+  // Publishing from the GUI keeps the values from the config
+  auto publishSwitch =
+      plugin->PluginItem()->findChild<QQuickItem *>("publishSwitch");
+  ASSERT_NE(nullptr, publishSwitch);
+  QMetaObject::invokeMethod(publishSwitch, "toggled");
+  EXPECT_EQ(plugin->MsgType(), "gz.msgs.Fruits");
+  EXPECT_EQ(plugin->MsgData(), "number: 1 fruit {name:\"banana\"}");
+  EXPECT_EQ(plugin->Topic(), "/fruit");
+  EXPECT_DOUBLE_EQ(plugin->Frequency(), 0.1);
+
+  // Publishing uses the frequency set by the user, starting from the config's
+  auto frequencyField =
+      plugin->PluginItem()->findChild<QQuickItem *>("frequencyField");
+  ASSERT_NE(nullptr, frequencyField);
+  ASSERT_FALSE(frequencyField->childItems().isEmpty());
+  QKeyEvent keyUp(QEvent::KeyPress, Qt::Key_Up, Qt::NoModifier);
+  QCoreApplication::sendEvent(frequencyField->childItems().first(), &keyUp);
+  QMetaObject::invokeMethod(publishSwitch, "toggled");
+  EXPECT_DOUBLE_EQ(plugin->Frequency(), 1.1);
 }

@@ -17,6 +17,7 @@
 import QtQuick 2.9
 import QtQuick.Controls 2.2
 import QtQuick.Layouts 1.3
+import gz.gui 1.0
 
 Rectangle {
   id: publisher
@@ -79,16 +80,19 @@ Rectangle {
       }
     }
 
-    SpinBox {
+    GzSpinBox {
       id: frequencyField
-      value: 1.00
-// why can't this be parsed?
-//      decimals: 2
-//      minimumValue: 0.0
-//      maximumValue: 10000.0
+      objectName: "frequencyField"
+      Layout.fillWidth: true
+      value: _Publisher.frequency
+      maximumValue: 10000.0
+      minimumValue: 0.0
+      decimals: 2
+      onEditingFinished: _Publisher.frequency = value
     }
 
     Switch {
+      objectName: "publishSwitch"
       text: qsTr("Publish")
       onToggled: {
 
@@ -96,7 +100,6 @@ Rectangle {
         _Publisher.msgType = msgTypeField.text
         _Publisher.topic = topicField.text
         _Publisher.msgData = msgDataField.text
-        _Publisher.frequency = frequencyField.value
 
         _Publisher.OnPublish(checked);
       }
