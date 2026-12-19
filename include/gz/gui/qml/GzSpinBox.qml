@@ -31,7 +31,8 @@ Item {
   onValueChanged: {
     if (!spinBox.__modifying)
     {
-      spinBox.value = decimalToInt(root.value)
+      spinBox.__valueAsDecimal = root.value
+      spinBox.updateIntValue()
     }
   }
 
@@ -40,8 +41,19 @@ Item {
 
   readonly property int kMaxInt: Math.pow(2, 31) - 1
 
+  // SpinBox keeps an int, so `decimals` may be too many for a large number.
+  // Returns how many fit, leaving room for one step so it can't overflow.
+  function decimalsThatFit(decimal) {
+    var largest = Math.abs(decimal) + Math.abs(root.stepSize)
+    var result = root.decimals
+    while (result > 0 && largest * Math.pow(10, result) >= kMaxInt) {
+      --result
+    }
+    return result
+  }
+
   function decimalToInt(decimal) {
-    var result = decimal * spinBox.decimalFactor
+    var result = Math.round(decimal * spinBox.decimalFactor)
     if (result >= kMaxInt) {
       return kMaxInt
     }
@@ -62,7 +74,7 @@ Item {
     id: valueUpdater
     target: root
     property: 'value'
-    value: intToDecimal(spinBox.value)
+    value: spinBox.__valueAsDecimal
     when: false
     restoreMode: Binding.RestoreBinding
   }
@@ -84,19 +96,23 @@ Item {
       clip: true
       value: 0
 
-      // Keep the decimal representation of value so that we
-      // can decimalFactor changes properly. This is different from
-      // root.value because this does not have any bindings and thus
-      // cannot be modified from outside of this SpinBox element.
+      // The number being shown, with all its decimals. The int `value` is
+      // always computed from it, so showing fewer decimals for a while
+      // doesn't lose the others. This is different from root.value because
+      // this does not have any bindings and thus cannot be modified from
+      // outside of this SpinBox element.
       property real __valueAsDecimal: 0.0
-      onValueChanged: {
-        __valueAsDecimal = intToDecimal(value)
+
+      function updateIntValue() {
+        value = decimalToInt(__valueAsDecimal)
       }
+
       // Note that this is a different event than ValueChanged. The
       // ValueModified event only fires when the value is edited by user
       // input from the GUI.
       onValueModified: {
         __modifying = true
+        __valueAsDecimal = intToDecimal(value)
         // Set the "value" property without breaking/changing its bindings.
         // This is done by temporarily enabling the binding (valueUpdater),
         // emitting the editingFinished signal so users GzSpinBox can be
@@ -110,15 +126,18 @@ Item {
 
       from: decimalToInt(minimumValue)
       to: decimalToInt(root.maximumValue)
+      // The limits also depend on decimalFactor. One that is updated late
+      // may have clamped the value, so set it again.
+      onFromChanged: updateIntValue()
+      onToChanged: updateIntValue()
 
       stepSize: decimalToInt(root.stepSize)
       editable: true
       anchors.centerIn: parent
 
-      readonly property real decimalFactor: Math.pow(10, root.decimals)
-      onDecimalFactorChanged: {
-        value = decimalToInt(__valueAsDecimal)
-      }
+      readonly property int shownDecimals: decimalsThatFit(__valueAsDecimal)
+      readonly property real decimalFactor: Math.pow(10, shownDecimals)
+      onDecimalFactorChanged: updateIntValue()
 
       contentItem: TextInput {
         font.pointSize: 10
@@ -170,11 +189,21 @@ Item {
       }
 
       textFromValue: function(value, locale) {
-          return intToDecimal(value).toLocaleString(locale, 'f', parent.decimals)
+          return intToDecimal(value).toLocaleString(locale, 'f', shownDecimals)
       }
 
       valueFromText: function(text, locale) {
-          return Math.round(decimalToInt(Number.fromLocaleString(locale, text)))
+          var number = Math.max(root.minimumValue, Math.min(root.maximumValue,
+              Number.fromLocaleString(locale, text)))
+          if (decimalsThatFit(number) !== shownDecimals) {
+            // The int scale changes with this number, and the new int may be
+            // the same as the old one (500 and 5000), so SpinBox can't tell
+            // that the value was modified.
+            __valueAsDecimal = number
+            valueModified()
+            return spinBox.value
+          }
+          return decimalToInt(number)
       }
 
       background: Rectangle {
