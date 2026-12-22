@@ -25,6 +25,7 @@
 #include <gz/utils/ExtraTestMacros.hh>
 
 #include <QQuickItem>
+#include <QQuickWindow>
 #include <QStringList>
 #include <QStringListModel>
 #include <QVariant>

@@ -32,6 +32,7 @@
 // the rendering stack actually has Vulkan support compiled in.
 #include <gz/rendering/config.hh>
 
+#include <QAbstractEventDispatcher>
 #include <QQmlApplicationEngine>
 #include <QQuickItem>
 #include <QQuickWindow>

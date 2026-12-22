@@ -21,6 +21,7 @@
 #include <gz/transport/Node.hh>
 #include <gz/utils/ExtraTestMacros.hh>
 
+#include <QQuickItem>
 #include <QQuickWindow>
 
 #include "test_config.hh"  // NOLINT(build/include)
