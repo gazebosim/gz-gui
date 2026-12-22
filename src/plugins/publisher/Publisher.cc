@@ -70,23 +70,27 @@ void Publisher::LoadConfig(const tinyxml2::XMLElement *_pluginElem)
   if (this->title.empty())
     this->title = "Publisher";
 
-  // Parameters from SDF
+  // Parameters from SDF. The QML is already loaded, so it must be notified of
+  // the changes: it writes its values back when publishing.
   if (_pluginElem)
   {
     auto typeElem = _pluginElem->FirstChildElement("message_type");
     if (nullptr != typeElem && nullptr != typeElem->GetText())
-      this->dataPtr->msgType = typeElem->GetText();
+      this->SetMsgType(typeElem->GetText());
 
     auto msgElem = _pluginElem->FirstChildElement("message");
     if (nullptr != msgElem && nullptr != msgElem->GetText())
-      this->dataPtr->msgData = msgElem->GetText();
+      this->SetMsgData(msgElem->GetText());
 
     auto topicElem = _pluginElem->FirstChildElement("topic");
     if (nullptr != topicElem && nullptr != topicElem->GetText())
-      this->dataPtr->topic = topicElem->GetText();
+      this->SetTopic(topicElem->GetText());
 
     if (auto frequencyElem = _pluginElem->FirstChildElement("frequency"))
+    {
       frequencyElem->QueryDoubleText(&this->dataPtr->frequency);
+      emit this->FrequencyChanged();
+    }
   }
 
   this->dataPtr->timer = new QTimer(this);

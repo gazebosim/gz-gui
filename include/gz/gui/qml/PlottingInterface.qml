@@ -58,7 +58,6 @@ Rectangle
   {
     main.idIncrementor++;
 
-    var chartComponent = Qt.createComponent("Chart.qml");
     var chartObject;
     // if the mode is many charts that are organized in horizontal layout
     if (multiChartsMode)
@@ -138,15 +137,8 @@ Rectangle
     if (multiChartsMode && charts[Id].multiChartsMode)
     {
       // ======= main chart =========
-      // change the main charts properties to fit in the horizontal layout
-      charts[mainChartID].width = 200;
-      charts[mainChartID].height = Qt.binding( function() {return rowCharts.height * 0.9} );
-      charts[mainChartID].y = (rowCharts.height - charts[mainChartID].height)/2;
-      charts[mainChartID].multiChartsMode = true;
-      charts[mainChartID].fillPlotInOrOut();
-
-      // swap the main chart with the position of the clicked chart
-      charts[mainChartID].parent = rowChartsLayout;
+      // move the main chart to the horizontal layout
+      reallocateChart(charts[mainChartID]);
 
       // ======= swapped chart =======
       charts[Id].parent = chartsLayout;
@@ -186,7 +178,9 @@ Rectangle
 
   Connections {
     target: _PlottingIface
-    onPlot : (_chart, _fieldID, _x, _y) => handlePlot(_chart, _fieldID, _x, _y);
+    function onPlot(_chart, _fieldID, _x, _y) {
+      handlePlot(_chart, _fieldID, _x, _y);
+    }
   }
 
 
@@ -235,6 +229,12 @@ Rectangle
     anchors.topMargin: 10
     anchors.top: rowCharts.bottom
     anchors.bottom: parent.bottom
+  }
+
+  // Chart instantiated by addChart()
+  Component {
+    id: chartComponent
+    Chart {}
   }
 
   Rectangle {
@@ -418,6 +418,7 @@ Rectangle
       */
       function exportCSV(path)
       {
+      var exported = false;
       for (var i = 0; i < chartImages.length; i++)
       {
         if (!chartImages[i].isSelected())
@@ -449,8 +450,11 @@ Rectangle
           chartSerieses[key] = seriesArray;
         });
 
-        return _PlottingIface.exportCSV(path, chart_id, chartSerieses);
+        if (!_PlottingIface.exportCSV(path, chart_id, chartSerieses))
+          return false;
+        exported = true;
       }
+      return exported;
       }
 
       /**

@@ -51,16 +51,16 @@ Popup {
     Rectangle {
       id: searchSortBar
       color: searchColor
-      height: 50
-      width: parent.width
+      Layout.preferredHeight: 50
+      Layout.fillWidth: true
       RowLayout {
         id: rowLayout
         anchors.fill: parent
         spacing: 0
         Rectangle {
           color: "transparent"
-          height: 25
-          width: 25
+          Layout.preferredHeight: 25
+          Layout.preferredWidth: 25
           Layout.leftMargin: 5
           Image {
             id: searchIcon
@@ -71,12 +71,16 @@ Popup {
         TextField {
           id: searchField
           Layout.fillHeight: true
-          Layout.preferredWidth: parent.width - 50
+          Layout.fillWidth: true
+          Layout.rightMargin: 5
           selectByMouse: true
           onTextEdited: {
             filteredModel.update();
           }
           Keys.onReturnPressed: {
+            // Nothing to add when the filter matches no plugin
+            if (!pluginMenuListView.currentItem)
+              return;
             _MainWindow.OnAddPlugin(
               pluginMenuListView.currentItem.pluginModel.modelData);
             drawer.close();
@@ -95,7 +99,7 @@ Popup {
     ListView {
       id: pluginMenuListView
       Layout.fillHeight: true
-      width: parent.width
+      Layout.fillWidth: true
       clip: true
 
       model: filteredModel
@@ -108,7 +112,7 @@ Popup {
     }
   }
 
-  GzSortFilterModel {
+  GzSortFilterModel { // qmllint disable required
     id: filteredModel
 
     lessThan: function(left, right) {
@@ -126,6 +130,8 @@ Popup {
     model: _MainWindow.PluginListModel()
 
     delegate: ItemDelegate {
+      required property var model
+      required property string modelData
       property variant pluginModel: model
       width: pluginMenu.width
       text: modelData
