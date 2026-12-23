@@ -15,6 +15,11 @@
  *
 */
 
+#include <QQmlApplicationEngine>
+#include <QQmlContext>
+#include <QStringList>
+#include <QStringListModel>
+
 #include "TopicEcho.hh"
 
 #include <google/protobuf/text_format.h>

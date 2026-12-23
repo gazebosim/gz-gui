@@ -19,6 +19,12 @@
 
 #include <gz/common/Console.hh>
 #include <gz/utils/ImplPtr.hh>
+
+#include <QQmlApplicationEngine>
+#include <QQuickItem>
+#include <QQuickWindow>
+#include <QUrl>
+
 #include "gz/gui/Application.hh"
 #include "gz/gui/Dialog.hh"
 

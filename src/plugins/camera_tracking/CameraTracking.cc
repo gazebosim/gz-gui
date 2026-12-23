@@ -38,6 +38,8 @@
 #include <gz/rendering/RenderingIface.hh>
 #include <gz/rendering/Scene.hh>
 
+#include <QTimer>
+
 #include "gz/gui/Application.hh"
 #include "gz/gui/Conversions.hh"
 #include "gz/gui/GuiEvents.hh"

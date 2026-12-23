@@ -19,6 +19,11 @@
 
 #include <string>
 
+#include <QList>
+#include <QString>
+#include <QStringList>
+#include <QVariant>
+
 #include "gz/gui/Enums.hh"
 #include "gz/gui/Export.hh"
 

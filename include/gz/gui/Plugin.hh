@@ -19,11 +19,14 @@
 
 #include <tinyxml2.h>
 #include <gz/utils/ImplPtr.hh>
-#include <memory>
 #include <string>
 
-#include "gz/gui/qt.h"
+#include <QObject>
+
 #include "gz/gui/Export.hh"
+
+class QQmlContext;
+class QQuickItem;
 
 namespace gz::gui
 {

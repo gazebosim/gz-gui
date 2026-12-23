@@ -15,6 +15,8 @@
  *
 */
 
+#include <QQuickItem>
+
 #include "WorldControl.hh"
 
 #include <string>

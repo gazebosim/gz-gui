@@ -17,16 +17,20 @@
 #ifndef GZ_GUI_MAINWINDOW_HH_
 #define GZ_GUI_MAINWINDOW_HH_
 
-#include <map>
-#include <memory>
 #include <set>
 #include <string>
 #include <vector>
 
 #include <gz/common/Console.hh>
 
-#include "gz/gui/qt.h"
+#include <QByteArray>
+#include <QObject>
+#include <QString>
+#include <QStringList>
+
 #include "gz/gui/Export.hh"
+
+class QQuickWindow;
 
 namespace gz::gui
 {

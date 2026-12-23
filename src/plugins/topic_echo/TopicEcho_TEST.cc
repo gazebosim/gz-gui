@@ -24,6 +24,12 @@
 #include <gz/transport/Node.hh>
 #include <gz/utils/ExtraTestMacros.hh>
 
+#include <QQuickItem>
+#include <QQuickWindow>
+#include <QStringList>
+#include <QStringListModel>
+#include <QVariant>
+
 #include "gz/gui/Application.hh"
 #include "gz/gui/MainWindow.hh"
 #include "gz/gui/Plugin.hh"

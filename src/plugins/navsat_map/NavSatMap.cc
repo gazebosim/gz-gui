@@ -15,6 +15,8 @@
  *
 */
 
+#include <QQuickItem>
+
 #include "NavSatMap.hh"
 
 #include <algorithm>

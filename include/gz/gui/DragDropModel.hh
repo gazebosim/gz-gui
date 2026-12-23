@@ -17,8 +17,12 @@
 #ifndef GZ_GUI_DRAGDROPMODEL_HH_
 #define GZ_GUI_DRAGDROPMODEL_HH_
 
+#include <QModelIndexList>
+#include <QStandardItemModel>
+
 #include "gz/gui/Export.hh"
-#include "gz/gui/qt.h"
+
+class QMimeData;
 
 namespace gz::gui
 {

@@ -19,6 +19,15 @@
 #include <unordered_set>
 
 #include <gz/common/Console.hh>
+
+#include <QFile>
+#include <QQmlApplicationEngine>
+#include <QQmlComponent>
+#include <QQmlContext>
+#include <QQmlEngine>
+#include <QQuickItem>
+#include <QQuickWindow>
+
 #include "gz/gui/Application.hh"
 #include "gz/gui/Helpers.hh"
 #include "gz/gui/MainWindow.hh"
