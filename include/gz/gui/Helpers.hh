@@ -17,12 +17,12 @@
 #ifndef GZ_GUI_HELPERS_HH_
 #define GZ_GUI_HELPERS_HH_
 
+#include <string>
+
 #include <QList>
 #include <QString>
 #include <QStringList>
 #include <QVariant>
-
-#include <string>
 
 #include "gz/gui/Enums.hh"
 #include "gz/gui/Export.hh"
