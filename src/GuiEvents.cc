@@ -148,6 +148,10 @@ class PreRender::Implementation
 {
 };
 
+class MouseLeaveScene::Implementation
+{
+};
+
 /////////////////////////////////////////////////
 SnapIntervals::SnapIntervals(
             const math::Vector3d &_xyz,
@@ -425,6 +429,12 @@ const msgs::WorldControl &WorldControl::WorldControlInfo() const
 
 /////////////////////////////////////////////////
 PreRender::PreRender()
+  : QEvent(kType), dataPtr(utils::MakeImpl<Implementation>())
+{
+}
+
+/////////////////////////////////////////////////
+MouseLeaveScene::MouseLeaveScene()
   : QEvent(kType), dataPtr(utils::MakeImpl<Implementation>())
 {
 }
