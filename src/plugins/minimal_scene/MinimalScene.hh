@@ -230,6 +230,9 @@ namespace gz::gui::plugins
     /// \brief Broadcasts a drop event within the scene
     private: void BroadcastDrop();
 
+    /// \brief Broadcasts a mouse leave event when the cursor exits the scene.
+    private: void BroadcastMouseLeave();
+
     /// \brief Broadcasts a key press event within the scene
     private: void BroadcastKeyPress();
 

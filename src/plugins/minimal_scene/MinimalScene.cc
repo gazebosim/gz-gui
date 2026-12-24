@@ -74,6 +74,11 @@ class GzRenderer::Implementation
   /// \brief Flag to indicate if mouse leave event is dirty
   public: bool mouseLeaveDirty{false};
 
+  /// \brief True if the pending mouse leave happened after the pending hover
+  /// event. Used to broadcast both in the order they occurred when they land
+  /// in the same frame.
+  public: bool leaveAfterHover{false};
+
   /// \brief Flag to indicate if drop event is dirty
   public: bool dropDirty{false};
 
@@ -425,7 +430,18 @@ void GzRenderer::HandleMouseEvent()
   }
   this->dataPtr->mouseEvents.clear();
 
-  this->BroadcastHoverPos();
+  // Preserve the order of a pending leave and hover: a leave followed by a
+  // re-entry is sent as leave then hover, otherwise hover then leave.
+  if (this->dataPtr->leaveAfterHover)
+  {
+    this->BroadcastHoverPos();
+    this->BroadcastMouseLeave();
+  }
+  else
+  {
+    this->BroadcastMouseLeave();
+    this->BroadcastHoverPos();
+  }
   this->BroadcastDrop();
   this->dataPtr->mouseDirty = false;
 }
@@ -466,15 +482,20 @@ void GzRenderer::BroadcastDrop()
 }
 
 /////////////////////////////////////////////////
+void GzRenderer::BroadcastMouseLeave()
+{
+  if (!this->dataPtr->mouseLeaveDirty)
+    return;
+
+  events::MouseLeaveScene mouseLeaveEvent;
+  App()->sendEvent(App()->findChild<MainWindow *>(), &mouseLeaveEvent);
+  this->dataPtr->mouseLeaveDirty = false;
+  this->dataPtr->leaveAfterHover = false;
+}
+
+/////////////////////////////////////////////////
 void GzRenderer::BroadcastHoverPos()
 {
-  if (this->dataPtr->mouseLeaveDirty)
-  {
-    events::MouseLeaveScene mouseLeaveEvent;
-    App()->sendEvent(App()->findChild<MainWindow *>(), &mouseLeaveEvent);
-    this->dataPtr->mouseLeaveDirty = false;
-  }
-
   if (!this->dataPtr->hoverDirty)
     return;
 
@@ -908,15 +929,19 @@ void GzRenderer::NewHoverEvent(const math::Vector2i &_hoverPos)
   std::lock_guard<std::mutex> lock(this->dataPtr->mutex);
   this->dataPtr->mouseHoverPos = _hoverPos;
   this->dataPtr->hoverDirty = true;
-  this->dataPtr->mouseLeaveDirty = false;
+  // Keep any pending leave so it is still delivered; this hover happened
+  // after it (the cursor re-entered before the next frame).
+  this->dataPtr->leaveAfterHover = false;
 }
 
 /////////////////////////////////////////////////
 void GzRenderer::NewMouseLeaveEvent()
 {
   std::lock_guard<std::mutex> lock(this->dataPtr->mutex);
-  this->dataPtr->hoverDirty = false;
+  // Don't clear hoverDirty: a pending hover must still be broadcast (before
+  // the leave) so listeners get the last position inside the scene.
   this->dataPtr->mouseLeaveDirty = true;
+  this->dataPtr->leaveAfterHover = this->dataPtr->hoverDirty;
 }
 
 /////////////////////////////////////////////////

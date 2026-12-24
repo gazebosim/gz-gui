@@ -479,9 +479,16 @@ namespace gz::gui::events
         GZ_UTILS_IMPL_PTR(dataPtr)
       };
 
-      /// \brief Event which is called when the user's mouse leaves the
-      /// 3D scene viewport (e.g. moving onto another GUI panel or out of the
-      /// window).
+      /// \brief Event sent when the 3D scene stops receiving the mouse
+      /// pointer, e.g. the cursor moves onto another GUI panel or out of the
+      /// window, or an item such as a popup or context menu opens over the
+      /// viewport.
+      ///
+      /// After this event, no HoverOnScene / HoverToScene events are sent
+      /// until the pointer is over the scene again. A hover that was pending
+      /// when the pointer left is broadcast before this event, unless
+      /// superseded by a later hover in the same frame. Like hover events,
+      /// it is coalesced to at most one per render frame.
       class GZ_GUI_VISIBLE MouseLeaveScene : public QEvent
       {
         /// \brief Constructor

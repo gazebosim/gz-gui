@@ -40,7 +40,10 @@ Rectangle {
       _MinimalScene.OnHovered(mouseArea.mouseX, mouseArea.mouseY);
     }
     onExited: {
-      _MinimalScene.OnMouseExited();
+      // Hiding the MouseArea on a loading error also triggers onExited;
+      // that isn't the pointer leaving the scene.
+      if (_MinimalScene.loadingError.length == 0)
+        _MinimalScene.OnMouseExited();
     }
   }
 
