@@ -108,6 +108,9 @@ namespace gz::gui::plugins
     /// \param[in] _mouseY y coordinate of the hovered mouse position.
     public slots: void OnHovered(int _mouseX, int _mouseY);
 
+    /// \brief Callback when the mouse leaves the 3D scene viewport.
+    public slots: void OnMouseExited();
+
     /// \brief Callback when the mouse enters the render window to
     /// focus the window for mouse/key events
     public slots: void OnFocusWindow();
@@ -183,6 +186,9 @@ namespace gz::gui::plugins
     /// \param[in] _hoverPos Mouse hover screen position
     public: void NewHoverEvent(const math::Vector2i &_hoverPos);
 
+    /// \brief Mouse leave event triggered when the mouse leaves the 3D scene.
+    public: void NewMouseLeaveEvent();
+
     /// \brief New hover event triggered.
     /// \param[in] _dropText Text dropped on the scene
     /// \param[in] _dropPos Mouse drop screen position
@@ -223,6 +229,9 @@ namespace gz::gui::plugins
 
     /// \brief Broadcasts a drop event within the scene
     private: void BroadcastDrop();
+
+    /// \brief Broadcasts a mouse leave event when the cursor exits the scene.
+    private: void BroadcastMouseLeave();
 
     /// \brief Broadcasts a key press event within the scene
     private: void BroadcastKeyPress();
@@ -392,6 +401,9 @@ namespace gz::gui::plugins
     /// \param[in] _hoverPos 2D coordinates of the hovered mouse position on
     /// the render window.
     public: void OnHovered(const gz::math::Vector2i &_hoverPos);
+
+    /// \brief Called when the mouse leaves the render window area.
+    public: void OnMouseExited();
 
     /// \brief Callback when receives a drop event.
     /// \param[in] _drop Dropped string.

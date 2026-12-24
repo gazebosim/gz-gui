@@ -291,3 +291,11 @@ TEST(GuiEventsTest, PreRender)
 
   EXPECT_LT(QEvent::User, event.type());
 }
+
+/////////////////////////////////////////////////
+TEST(GuiEventsTest, MouseLeaveScene)
+{
+  events::MouseLeaveScene event;
+
+  EXPECT_LT(QEvent::User, event.type());
+}

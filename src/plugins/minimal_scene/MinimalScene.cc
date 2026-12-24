@@ -71,6 +71,14 @@ class GzRenderer::Implementation
   /// \brief Flag to indicate if hover event is dirty
   public: bool hoverDirty{false};
 
+  /// \brief Flag to indicate if mouse leave event is dirty
+  public: bool mouseLeaveDirty{false};
+
+  /// \brief True if the pending mouse leave happened after the pending hover
+  /// event. Used to broadcast both in the order they occurred when they land
+  /// in the same frame.
+  public: bool leaveAfterHover{false};
+
   /// \brief Flag to indicate if drop event is dirty
   public: bool dropDirty{false};
 
@@ -422,7 +430,18 @@ void GzRenderer::HandleMouseEvent()
   }
   this->dataPtr->mouseEvents.clear();
 
-  this->BroadcastHoverPos();
+  // Preserve the order of a pending leave and hover: a leave followed by a
+  // re-entry is sent as leave then hover, otherwise hover then leave.
+  if (this->dataPtr->leaveAfterHover)
+  {
+    this->BroadcastHoverPos();
+    this->BroadcastMouseLeave();
+  }
+  else
+  {
+    this->BroadcastMouseLeave();
+    this->BroadcastHoverPos();
+  }
   this->BroadcastDrop();
   this->dataPtr->mouseDirty = false;
 }
@@ -460,6 +479,18 @@ void GzRenderer::BroadcastDrop()
     this->dataPtr->dropText, this->dataPtr->mouseDropPos);
   App()->sendEvent(App()->findChild<MainWindow *>(), &dropOnSceneEvent);
   this->dataPtr->dropDirty = false;
+}
+
+/////////////////////////////////////////////////
+void GzRenderer::BroadcastMouseLeave()
+{
+  if (!this->dataPtr->mouseLeaveDirty)
+    return;
+
+  events::MouseLeaveScene mouseLeaveEvent;
+  App()->sendEvent(App()->findChild<MainWindow *>(), &mouseLeaveEvent);
+  this->dataPtr->mouseLeaveDirty = false;
+  this->dataPtr->leaveAfterHover = false;
 }
 
 /////////////////////////////////////////////////
@@ -898,6 +929,19 @@ void GzRenderer::NewHoverEvent(const math::Vector2i &_hoverPos)
   std::lock_guard<std::mutex> lock(this->dataPtr->mutex);
   this->dataPtr->mouseHoverPos = _hoverPos;
   this->dataPtr->hoverDirty = true;
+  // Keep any pending leave so it is still delivered; this hover happened
+  // after it (the cursor re-entered before the next frame).
+  this->dataPtr->leaveAfterHover = false;
+}
+
+/////////////////////////////////////////////////
+void GzRenderer::NewMouseLeaveEvent()
+{
+  std::lock_guard<std::mutex> lock(this->dataPtr->mutex);
+  // Don't clear hoverDirty: a pending hover must still be broadcast (before
+  // the leave) so listeners get the last position inside the scene.
+  this->dataPtr->mouseLeaveDirty = true;
+  this->dataPtr->leaveAfterHover = this->dataPtr->hoverDirty;
 }
 
 /////////////////////////////////////////////////
@@ -1697,6 +1741,12 @@ void RenderWindowItem::OnHovered(const gz::math::Vector2i &_hoverPos)
 }
 
 /////////////////////////////////////////////////
+void RenderWindowItem::OnMouseExited()
+{
+  this->dataPtr->renderThread->gzRenderer.NewMouseLeaveEvent();
+}
+
+/////////////////////////////////////////////////
 void RenderWindowItem::OnDropped(const QString &_drop,
     const gz::math::Vector2i &_dropPos)
 {
@@ -1797,6 +1847,14 @@ void MinimalScene::OnHovered(int _mouseX, int _mouseY)
 {
   auto *renderWindow = this->PluginItem()->findChild<RenderWindowItem *>();
   renderWindow->OnHovered({_mouseX, _mouseY});
+}
+
+/////////////////////////////////////////////////
+void MinimalScene::OnMouseExited()
+{
+  auto *renderWindow = this->PluginItem()->findChild<RenderWindowItem *>();
+  if (nullptr != renderWindow)
+    renderWindow->OnMouseExited();
 }
 
 /////////////////////////////////////////////////
